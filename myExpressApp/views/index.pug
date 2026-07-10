@@ -1,0 +1,16 @@
+extends layout
+
+block content
+  .container
+    header.hero
+      h1 QR Studio
+      p.subtitle テキストや URL を QR コードに変換します
+    form.qr-form(method='get', action='/')
+      input.qr-input(type='text', name='text', value=text, placeholder='URL やテキストを入力', autofocus)
+      button.qr-button(type='submit') 生成
+    if text
+      .result
+        .qr-card
+          img.qr-image(src='/qr?text=' + encodeURIComponent(text), alt='生成された QR コード')
+        p.result-text= text
+        a.download-link(href='/qr?text=' + encodeURIComponent(text) + '&download=1', download='qrcode.png') PNG をダウンロード

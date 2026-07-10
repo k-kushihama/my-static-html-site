@@ -1,0 +1,32 @@
+\documentclass[uplatex,dvipdfmx]{jlreq}
+\usepackage[fleqn,tbtags]{mathtools}
+\usepackage{jlreq-deluxe}
+\usepackage[noalphabet]{pxchfon}
+\usepackage{stix2}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{url}
+
+\begin{document}
+
+\title{QR Studio ―― QR コード生成 Web サービス}
+\author{学籍番号 25G1046 \quad 櫛浜 和希}
+\date{2026 年 7 月}
+\maketitle
+
+QR Studio は URL やテキストを QR コードに変換する Web サービスである。
+Express と \texttt{qrcode} ライブラリで実装した。
+フォームに文字列を入力すると QR コードが生成され、PNG でダウンロードできる。
+画像 API（\texttt{/qr?text=...}）でプログラムからも利用可能である。
+本サービスは Azure App Service にデプロイし、次の URL で公開している。
+
+\begin{center}
+  \url{https://k-kushihamaweb-fzdwegd2cqgwezhf.koreacentral-01.azurewebsites.net/}
+\end{center}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.62\linewidth]{images/azure-qr-site.png}
+  \caption{Azure App Service 上で稼働する QR Studio}
+\end{figure}
+
+\end{document}

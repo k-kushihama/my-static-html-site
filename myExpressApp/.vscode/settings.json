@@ -1,0 +1,4 @@
+{
+    "appService.defaultWebAppToDeploy": "/subscriptions/5de429f4-59d5-48b8-952e-402ab7ea92a0/resourceGroups/appsvc_linux_koreacentral/providers/Microsoft.Web/sites/k-kushihamaweb",
+    "appService.deploySubpath": "."
+}

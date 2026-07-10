@@ -1,0 +1,139 @@
+:root {
+  --bg1: #6366f1;
+  --bg2: #8b5cf6;
+  --accent: #6366f1;
+  --accent-hover: #4f46e5;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --card: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 40px 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
+    "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.container {
+  width: 100%;
+  max-width: 560px;
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  padding: 40px 36px;
+}
+
+.hero { text-align: center; margin-bottom: 28px; }
+
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--bg1), var(--bg2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.qr-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.qr-input {
+  flex: 1;
+  padding: 14px 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.qr-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.qr-button {
+  padding: 14px 22px;
+  border: none;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, transform .05s;
+}
+
+.qr-button:hover { background: var(--accent-hover); }
+.qr-button:active { transform: translateY(1px); }
+
+.result {
+  text-align: center;
+  border-top: 1px solid #f0f0f2;
+  padding-top: 24px;
+}
+
+.qr-card {
+  display: inline-block;
+  padding: 20px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.qr-image {
+  display: block;
+  width: 256px;
+  height: 256px;
+  image-rendering: pixelated;
+}
+
+.result-text {
+  margin: 16px auto 20px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  word-break: break-all;
+  max-width: 90%;
+}
+
+.download-link {
+  display: inline-block;
+  padding: 11px 20px;
+  border-radius: 10px;
+  background: #111827;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background .15s;
+}
+
+.download-link:hover { background: #374151; }
+
+.site-footer {
+  margin-top: 28px;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 0.8rem;
+}
+
+.site-footer p { margin: 0; }
+
+@media (max-width: 480px) {
+  .qr-form { flex-direction: column; }
+  .container { padding: 28px 20px; }
+}
