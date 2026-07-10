@@ -13,15 +13,23 @@
 \date{2026年7月10日}
 \maketitle
 
-QR Studio は URL やテキストを QR コードに変換する Web サービスである。
-Express と \texttt{qrcode} ライブラリで実装した。
-フォームに文字列を入力すると QR コードが生成され、PNG でダウンロードできる。
-画像 API（\texttt{/qr?text=...}）でプログラムからも利用可能である。
-本サービスは Azure App Service にデプロイし、次の URL で公開している。
+QR Studio は、入力した URL やテキストをその場で QR コードに変換する Web サービスである。
+バックエンドは Node.js の Express フレームワークで構築し、QR コード生成には \texttt{qrcode} ライブラリを使用した。
+トップページのフォームに文字列を入力して「生成」ボタンを押すと、QR コードが画面に表示され、PNG 形式でダウンロードできる。
+あわせて画像 API（\texttt{/qr?text=...}）を実装しており、クエリパラメータで受け取った文字列を \texttt{image/png} として直接返すため、プログラムからも利用可能である。
+デプロイは図\ref{fig:deploy}のように VS Code の Azure App Service 拡張機能を用いて行った。
+本サービスは Azure App Service（Korea Central リージョン）上で稼働しており、次の URL で公開している。
 
 \begin{center}
   \url{https://k-kushihamaweb-fzdwegd2cqgwezhf.koreacentral-01.azurewebsites.net/}
 \end{center}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.62\linewidth]{images/deploy.png}
+  \caption{VS Code から Azure App Service へデプロイ}
+  \label{fig:deploy}
+\end{figure}
 
 \begin{figure}[h]
   \centering
