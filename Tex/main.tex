@@ -14,11 +14,20 @@
 \maketitle
 
 QR Studio は、入力した URL やテキストをその場で QR コードに変換する Web サービスである。
-バックエンドは Node.js の Express フレームワークで構築し、QR コード生成には \texttt{qrcode} ライブラリを使用した。
-トップページのフォームに文字列を入力して「生成」ボタンを押すと、QR コードが画面に表示され、PNG 形式でダウンロードできる。
-あわせて画像 API（\texttt{/qr?text=...}）を実装しており、クエリパラメータで受け取った文字列を \texttt{image/png} として直接返すため、プログラムからも利用可能である。
+バックエンドは Node.js の Express フレームワークで構築し、テンプレートエンジンには Pug を採用した。
+QR コードの生成には npm の \texttt{qrcode} ライブラリを使用し、誤り訂正レベル M、幅 512px の設定で PNG 画像を生成する。
+
+アプリケーションは 2 つの経路を持つ。
+1 つ目はトップページ \texttt{GET /} で、フォームに文字列を入力して「生成」ボタンを押すと QR コードが画面に表示され、PNG 形式でダウンロードできる。
+2 つ目は画像 API \texttt{GET /qr?text=...} で、クエリパラメータで受け取った文字列を \texttt{image/png} として直接返す。
+この API はブラウザからだけでなく、他のアプリケーションから HTTP リクエストで呼び出して QR コードを取得する用途にも対応している。
+
 デプロイは図\ref{fig:deploy}のように VS Code の Azure App Service 拡張機能を用いて行った。
-本サービスは Azure App Service（Korea Central リージョン）上で稼働しており、次の URL で公開している。
+VS Code 上でプロジェクトフォルダを右クリックし、デプロイ先の App Service を選択するだけで、ソースコードが Azure 上にアップロードされる。
+Azure 側では Oryx ビルドシステムが \texttt{package.json} を検出して自動的に \texttt{npm install} を実行するため、依存パッケージの手動インストールは不要である。
+起動スクリプトは \texttt{node ./bin/www} で、\texttt{process.env.PORT} を読み取って Azure が指定するポートで待ち受ける。
+
+本サービスは Azure App Service（Korea Central リージョン）上で稼働しており、図\ref{fig:running}のように次の URL で公開している。
 
 \begin{center}
   \url{https://k-kushihamaweb-fzdwegd2cqgwezhf.koreacentral-01.azurewebsites.net/}
@@ -35,6 +44,7 @@ QR Studio は、入力した URL やテキストをその場で QR コードに�
   \centering
   \includegraphics[width=0.62\linewidth]{images/azure-qr-site.png}
   \caption{Azure App Service 上で稼働する QR Studio}
+  \label{fig:running}
 \end{figure}
 
 \end{document}
