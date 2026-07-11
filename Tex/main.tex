@@ -4,6 +4,7 @@
 \usepackage[noalphabet]{pxchfon}
 \usepackage{stix2}
 \usepackage[dvipdfmx]{graphicx}
+\usepackage{float}
 \usepackage{url}
 
 \begin{document}
@@ -19,7 +20,15 @@
   \url{https://k-kushihamaweb-fzdwegd2cqgwezhf.koreacentral-01.azurewebsites.net/}
 \end{center}
 にて，公開している．
-\section{本レポートは，}
+\section{はじめに}
+本レポートでは，Web App Serviceのサイトを基本にしている．
+静的Webサービスは，図\ref{shippai}のように，リージョンの関係上，作成が困難であったため,取り上げていない．
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.62\linewidth]{images/shippai.png}
+  \caption{リージョンエラーで作成できない様子．}
+  \label{shippai}
+\end{figure}
 
 \section{概要}
 QR Studio は，入力した URL やテキストをその場で QR コードに変換する Web サービスである．
@@ -32,6 +41,12 @@ QR コードの生成には npm の \texttt{qrcode} ライブラリを使用し�
 この API はブラウザからだけでなく，他のアプリケーションから HTTP リクエストで呼び出して QR コードを取得する用途にも対応している．
 
 デプロイは図\ref{fig:deploy}のように VS Code の Azure App Service 拡張機能を用いて行った．
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.62\linewidth]{images/deploy.png}
+  \caption{VS Code から Azure App Service へデプロイ}
+  \label{fig:deploy}
+\end{figure}
 VS Code 上でプロジェクトフォルダを右クリックし，デプロイ先の App Service を選択するだけで，ソースコードが Azure 上にアップロードされる．
 Azure 側では Oryx ビルドシステムが \texttt{package.json} を検出して自動的に \texttt{npm install} を実行するため，依存パッケージの手動インストールは不要である．
 起動スクリプトは \texttt{node ./bin/www} で，\texttt{process.env.PORT} を読み取って Azure が指定するポートで待ち受ける．
@@ -40,14 +55,9 @@ Azure 側では Oryx ビルドシステムが \texttt{package.json} を検出し
 
 
 
-\begin{figure}[h]
-  \centering
-  \includegraphics[width=0.62\linewidth]{images/deploy.png}
-  \caption{VS Code から Azure App Service へデプロイ}
-  \label{fig:deploy}
-\end{figure}
 
-\begin{figure}[h]
+
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.62\linewidth]{images/azure-qr-site.png}
   \caption{Azure App Service 上で稼働する QR Studio}
